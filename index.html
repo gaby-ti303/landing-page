@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner de Vibes 🤖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: #0b0a17;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Container estilo Aplicativo Premium */
+        .painel-principal {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 28px;
+            padding: 35px 25px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+
+        header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .subtitulo {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #38bdf8;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Opções de Clique */
+        .opcoes-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .botao-opcao {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            color: #cbd5e1;
+            text-align: left;
+            transition: all 0.2s ease;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .botao-opcao:hover, .botao-opcao.ativo {
+            background: #38bdf8;
+            color: #000000;
+            font-weight: 600;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Tela de Resposta Dinâmica */
+        .visor-mensagem {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 20px;
+            min-height: 110px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #texto-visor {
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.6;
+            transition: opacity 0.2s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="painel-principal">
+        <header>
+            <h1>Diagnóstico de Rotina 🧠</h1>
+            <p class="subtitulo">SELECIONE O SEU ESTADO ATUAL</p>
+        </header>
+
+        <!-- Botões com as opções engraçadas -->
+        <div class="opcoes-container">
+            <div class="botao-opcao" data-mensagem="Nível de tédio crítico detectado. Recomendação do sistema: Parar de olhar pro teto e ir ouvir o álbum novo do Luan Santana agora mesmo. 🎧">
+                🥱 To com tédio
+            </div>
+            <div class="botao-opcao" data-mensagem="Erro 404: Paciência não encontrada. Respire fundo, coloque 'Meteoro' no talo e ignore todo mundo por 5 minutos. ☄️">
+                9️⃣ Estressada com a vida
+            </div>
+            <div class="botao-opcao" data-mensagem="Gabaritou! Seu sistema está operando com 100% de eficiência. Para manter o ritmo, mande um meme idiota para o criadora deste site, Gabrielly kkkkk. 😉">
+                 Luz, sorridente e sem problemas
+            </div>
+        </div>
+
+        <!-- Onde a resposta zoeira vai aparecer -->
+        <div class="visor-mensagem">
+            <p id="texto-visor">Aguardando análise do usuário...</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const botoes = document.querySelectorAll('.botao-opcao');
+            const visor = document.getElementById('texto-visor');
+
+            botoes.forEach(botao => {
+                function processarClique(e) {
+                    e.preventDefault(); 
+
+                    botoes.forEach(b => b.classList.remove('ativo'));
+                    botao.classList.add('ativo');
+                    
+                    const resposta = botao.getAttribute('data-mensagem');
+                    
+                    visor.style.opacity = '0';
+                    
+                    setTimeout(() => {
+                        visor.textContent = resposta;
+                        // Se for a terceira opção, muda a cor do texto para destacar a brincadeira de mandar mensagem
+                        if(resposta.includes("criador deste site")) {
+                            visor.style.color = "#38bdf8";
+                        } else {
+                            visor.style.color = "#ffffff";
+                        }
+                        visor.style.opacity = '1';
+                    }, 200);
+                }
+
+                botao.addEventListener('click', processarClique);
+                botao.addEventListener('touchstart', processarClique, { passive: false });
+            });
+        });
+    </script>
+</body>
+</html>
